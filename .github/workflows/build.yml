@@ -21,7 +21,6 @@ jobs:
           APP_ANDROID_ACCEPT_SDK_LICENSE: '1'
         run: |
           docker run --rm --entrypoint bash \
-            -u user \
             -e HOME=/home/user \
             -e APP_ANDROID_ACCEPT_SDK_LICENSE=1 \
             -v "$PWD":/home/user/hostcwd \
