@@ -1,0 +1,15 @@
+name: Diagnose Buildozer Image
+on: workflow_dispatch
+jobs:
+  diagnose:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Inspect image
+        run: |
+          docker run --rm --entrypoint bash kivy/buildozer:latest -lc '
+            whoami
+            echo HOME=$HOME
+            echo PATH=$PATH
+            find / -name sdkmanager -type f 2>/dev/null | head -20
+            ls -la /home/user/.buildozer 2>/dev/null || true
+          '
