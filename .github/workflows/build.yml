@@ -21,16 +21,13 @@ jobs:
           APP_ANDROID_ACCEPT_SDK_LICENSE: '1'
         run: |
           docker run --rm --entrypoint bash \
+            -u user \
+            -e HOME=/home/user \
+            -e APP_ANDROID_ACCEPT_SDK_LICENSE=1 \
             -v "$PWD":/home/user/hostcwd \
             -v "$HOME/.buildozer":/home/user/.buildozer \
-            -e APP_ANDROID_ACCEPT_SDK_LICENSE=1 \
-            kivy/buildozer:latest -lc '
-              SDK=/home/user/.buildozer/android/platform/android-sdk
-              yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" --licenses >/dev/null 2>&1 || true
-              "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" "build-tools;35.0.0" "platforms;android-35"
-              cd /home/user/hostcwd
-              /home/user/.venv/bin/buildozer android debug
-            '
+            -v "$PWD/ci_build.sh":/tmp/ci_build.sh \
+            kivy/buildozer:latest /tmp/ci_build.sh
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

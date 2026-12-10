@@ -3,6 +3,10 @@
 # It largely follows the syntax of an .ini file.
 # See the end of the file for more details and warnings about common mistakes.
 
+[buildozer]
+
+warn_on_root = 0
+
 [app]
 
 # (str) Title of your application
@@ -111,8 +115,8 @@ fullscreen = 0
 # (int) Target Android API, should be as high as possible.
 android.api = 35
 
-# (bool) Skip Buildozer SDK auto-update (latest RC build-tools are broken)
-android.skip_update = 1
+# (bool) Use a fixed build-tools version via CI wrapper (see ci_build.sh).
+# android.skip_update = 0
 
 # (int) Minimum API your APK / AAB will support.
 android.minapi = 24
