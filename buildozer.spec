@@ -111,8 +111,8 @@ fullscreen = 0
 # (int) Target Android API, should be as high as possible.
 android.api = 35
 
-# (str) Android build-tools version (pin to avoid non-existing RC versions)
-android.build_tools = 35.0.0
+# (bool) Skip Buildozer SDK auto-update (latest RC build-tools are broken)
+android.skip_update = 1
 
 # (int) Minimum API your APK / AAB will support.
 android.minapi = 24

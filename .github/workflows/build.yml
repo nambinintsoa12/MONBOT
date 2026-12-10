@@ -24,7 +24,13 @@ jobs:
             -v "$PWD":/home/user/hostcwd \
             -v "$HOME/.buildozer":/home/user/.buildozer \
             -e APP_ANDROID_ACCEPT_SDK_LICENSE=1 \
-            kivy/buildozer:latest android debug
+            kivy/buildozer:latest bash -lc '
+              SDK=/home/user/.buildozer/android/platform/android-sdk
+              yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" --licenses >/dev/null 2>&1 || true
+              "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" "build-tools;35.0.0" "platforms;android-35"
+              cd /home/user/hostcwd
+              buildozer android debug
+            '
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
